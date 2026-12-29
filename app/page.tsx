@@ -1,6 +1,9 @@
+import { pageMetadata, SITE_TITLE, SITE_DESCRIPTION } from "@/lib/seo";
 import Link from "next/link";
 import Image from "next/image";
 import { PageHero } from "@/components/PageHero";
+
+export const metadata = pageMetadata("/", SITE_TITLE, SITE_DESCRIPTION);
 
 export default function Home() {
   return (<>
