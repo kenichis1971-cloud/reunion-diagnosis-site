@@ -1,5 +1,6 @@
+import { pageMetadata } from "@/lib/seo";
 import { PolicyPage } from "@/components/PolicyPage";
-export const metadata = { title: "プライバシーポリシー" };
+export const metadata = pageMetadata("/privacy", "プライバシーポリシー", "復縁可能性診断の回答・個人情報・アクセスに伴う情報の取り扱いについてご案内します。診断の回答は外部送信・永続保存しません。");
 export default function Page() { return <PolicyPage title="プライバシーポリシー">
   <h2>診断の回答について</h2><p>回答はブラウザの画面内で診断結果を表示するためだけに使用します。回答をサーバーへ送信したり、Cookie・ローカルストレージなどへ永続保存したりしません。再読み込みやページを離れると回答は消えます。</p>
   <h2>個人情報の入力について</h2><p>診断で氏名・メールアドレス・生年月日などの入力は求めません。会員登録やお問い合わせフォームも設置していません。</p>

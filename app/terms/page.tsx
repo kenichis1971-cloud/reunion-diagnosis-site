@@ -1,5 +1,6 @@
+import { pageMetadata } from "@/lib/seo";
 import { PolicyPage } from "@/components/PolicyPage";
-export const metadata = { title: "利用規約・免責事項" };
+export const metadata = pageMetadata("/terms", "利用規約・免責事項", "復縁可能性診断の利用規約と免責事項です。診断の目的、相手の意思の尊重、専門的な支援との関係についてご確認ください。");
 export default function Page() { return <PolicyPage title="利用規約・免責事項">
   <h2>この診断の目的</h2><p>今の気持ちや状況を振り返り、向き合い方を整理するための参考情報を提供します。復縁の成功確率、相手の気持ち、将来の結果を判定・保証するものではありません。</p>
   <h2>相手の意思とご自身の安心</h2><p>連絡を断られた場合やブロックされている場合は、別の手段で連絡せず、その意思を尊重してください。結果にかかわらず、連絡や再会をする必要はありません。</p>

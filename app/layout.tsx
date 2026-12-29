@@ -1,14 +1,18 @@
 import type { Metadata } from "next";
+import { SITE_URL, SITE_TITLE, SITE_DESCRIPTION, pageMetadata } from "@/lib/seo";
 import Link from "next/link";
 import "./globals.css";
 import "./heroes.css";
 import "./illustrations.css";
 
 export const metadata: Metadata = {
-  title: { default: "復縁可能性診断｜今の向き合い方をやさしく整理", template: "%s | 復縁可能性診断" },
-  description: "元恋人との距離感や連絡状況をもとに、今のあなたに合った向き合い方をやさしく整理します。全10問・無料。",
-  // 本番URL未確定・公開承認前のため、検索インデックスは無効にする。
-  robots: { index: false, follow: false },
+  ...pageMetadata("/", SITE_TITLE, SITE_DESCRIPTION),
+  metadataBase: new URL(SITE_URL),
+  title: { default: SITE_TITLE, template: "%s | 復縁可能性診断" },
+  // Preview remains excluded even when a custom branch domain is used.
+  robots: process.env.VERCEL_ENV === "preview"
+    ? { index: false, follow: false }
+    : { index: true, follow: true },
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
